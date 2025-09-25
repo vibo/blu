@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blu components</title>
+    <link rel="stylesheet" href="./src/index.css" />
+    <script type="module" src="/src/library.ts"></script>
+  </head>
+  <body>
+    <style>
+      .flex {
+        display: flex;
+      }
+
+      .flex-1 {
+        flex: 1 1 0;
+      }
+
+      blu-column-content {
+        padding: 0 6px;
+      }
+
+      blu-column:hover {
+        background-color: #eee;
+      }
+
+      blu-column[data-resize] {
+        width: var(--width);
+      }
+
+      blu-column[data-resize-active] {
+        width: var(--resize-width);
+      }
+
+      blu-column:not([data-drag-active])[data-drop-active] {
+        border-color: rebeccapurple;
+        background-color: violet;
+      }
+
+      blu-column-resize {
+        cursor: col-resize;
+      }
+    </style>
+
+    <div class="canvas">
+      <div class="flex">
+        <blu-column>
+          <blu-column-drop>
+            <blu-column-drag>
+              <blu-column-content>Name</blu-column-content>
+            </blu-column-drag>
+          </blu-column-drop>
+
+          <blu-column-resize>R</blu-column-resize>
+        </blu-column>
+        <blu-column>
+          <blu-column-drop>
+            <blu-column-drag>
+              <blu-column-content>Surname</blu-column-content>
+            </blu-column-drag>
+          </blu-column-drop>
+
+          <blu-column-resize>R</blu-column-resize>
+        </blu-column>
+        <blu-column>
+          <blu-column-drop>
+            <blu-column-drag>
+              <blu-column-content>Dog</blu-column-content>
+            </blu-column-drag>
+          </blu-column-drop>
+
+          <blu-column-resize>R</blu-column-resize>
+        </blu-column>
+      </div>
+    </div>
+
+    <script>
+      Array.from(document.querySelectorAll("blu-column")).map((column) => {
+        column.addEventListener("bluColumnDrop", (e) => {
+          console.log("bluColumnDrop", e.target, e.detail);
+        });
+        column.addEventListener("bluColumnResize", (e) => {
+          console.log("bluColumnResize", e.target, e.detail);
+          column.style.setProperty("--width", `${e.detail}px`);
+        });
+      });
+    </script>
+  </body>
+</html>

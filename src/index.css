@@ -1,0 +1,12 @@
+body {
+  background-color: #222;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.canvas {
+  margin: 0 auto;
+  padding: 24px;
+  max-width: 724px;
+  background-color: #fff;
+}
